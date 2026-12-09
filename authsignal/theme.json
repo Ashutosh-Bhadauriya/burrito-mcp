@@ -1,0 +1,98 @@
+{
+  "primaryColor": "#FFD200",
+  "colors": {
+    "buttonPrimaryText": "#141413",
+    "buttonPrimaryBorder": "#FFD200",
+    "buttonSecondaryText": "#FFFFFF",
+    "buttonSecondaryBackground": "#8F3585",
+    "buttonSecondaryBorder": "#8F3585",
+    "cardBackground": "#8F3585",
+    "cardBorder": "#8F3585",
+    "inputBackground": "#5E0B55",
+    "inputBorder": "#C58ABF",
+    "link": "#FFD200",
+    "headingText": "#FFD200",
+    "bodyText": "#FFFFFF",
+    "containerBackground": "#7A0F6E",
+    "containerBorder": "#7A0F6E",
+    "divider": "#9E4F95",
+    "icon": "#FFD200",
+    "loader": "#FFD200",
+    "positive": "#B8F2A0",
+    "critical": "#FFC2B8",
+    "information": "#D9C7FF",
+    "hover": "#A04A96",
+    "focus": "#FFD200"
+  },
+  "pageBackground": {
+    "backgroundColor": "#7A0F6E"
+  },
+  "borders": {
+    "buttonBorderRadius": 8,
+    "cardBorderRadius": 12,
+    "inputBorderRadius": 8,
+    "containerBorderRadius": 16
+  },
+  "shadows": {
+    "enabled": false
+  },
+  "typography": {
+    "display": {
+      "faces": [
+        {
+          "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuYMBYro.woff2",
+          "weight": 800
+        }
+      ]
+    },
+    "button": {
+      "faces": [
+        {
+          "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuYMBYro.woff2",
+          "weight": 800
+        }
+      ]
+    }
+  },
+  "darkMode": {
+    "primaryColor": "#FFD200",
+    "colors": {
+      "buttonPrimaryText": "#141413",
+      "buttonPrimaryBorder": "#FFD200",
+      "buttonSecondaryText": "#FFFFFF",
+      "buttonSecondaryBackground": "#8F3585",
+      "buttonSecondaryBorder": "#8F3585",
+      "cardBackground": "#8F3585",
+      "cardBorder": "#8F3585",
+      "inputBackground": "#5E0B55",
+      "inputBorder": "#C58ABF",
+      "link": "#FFD200",
+      "headingText": "#FFD200",
+      "bodyText": "#FFFFFF",
+      "containerBackground": "#7A0F6E",
+      "containerBorder": "#7A0F6E",
+      "divider": "#9E4F95",
+      "icon": "#FFD200",
+      "loader": "#FFD200",
+      "positive": "#B8F2A0",
+      "critical": "#FFC2B8",
+      "information": "#D9C7FF",
+      "hover": "#A04A96",
+      "focus": "#FFD200"
+    },
+    "pageBackground": {
+      "backgroundColor": "#7A0F6E"
+    },
+    "borders": {
+      "buttonBorderRadius": 8,
+      "cardBorderRadius": 12,
+      "inputBorderRadius": 8,
+      "containerBorderRadius": 16
+    },
+    "shadows": {
+      "enabled": false
+    },
+    "logoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNTYiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTYiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNTYiIHJ4PSIxMiIgZmlsbD0iI0ZGRDIwMCIvPjx0ZXh0IHg9IjYwIiB5PSI0MCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEltcGFjdCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMTQxNDEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5HWUc8L3RleHQ+PC9zdmc+"
+  },
+  "logoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNTYiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTYiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNTYiIHJ4PSIxMiIgZmlsbD0iI0ZGRDIwMCIvPjx0ZXh0IHg9IjYwIiB5PSI0MCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEltcGFjdCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMTQxNDEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5HWUc8L3RleHQ+PC9zdmc+"
+}

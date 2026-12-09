@@ -1,0 +1,250 @@
+{
+  "actionNodes": [
+    {
+      "elseChildNodeId": "rule-wants-passkey",
+      "name": "Low-risk order",
+      "nodeId": "rule-low-risk-order",
+      "nodeType": "RULE",
+      "parentNodeIds": [],
+      "ruleChildNodeIds": [
+        [
+          "0cc19497-1890-4d27-9ec9-fe3306266f70",
+          "complete-low-risk"
+        ]
+      ]
+    },
+    {
+      "nodeId": "complete-low-risk",
+      "nodeType": "COMPLETE",
+      "parentNodeIds": [
+        "rule-low-risk-order"
+      ]
+    },
+    {
+      "elseChildNodeId": "screen-approve-order",
+      "name": "Has the GYG app",
+      "nodeId": "rule-has-gyg-app",
+      "nodeType": "RULE",
+      "parentNodeIds": [
+        "rule-wants-passkey"
+      ],
+      "ruleChildNodeIds": [
+        [
+          "4ebf8c37-f7b6-48ed-a147-e68f3ccfaea6",
+          "verify-approve-order"
+        ]
+      ]
+    },
+    {
+      "buttonChildNodeIds": [
+        [
+          "continue",
+          "verify-approve-order"
+        ],
+        [
+          "cancel",
+          "block-order-cancelled"
+        ]
+      ],
+      "content": {
+        "blocks": [
+          {
+            "content": {
+              "en": [
+                {
+                  "children": [
+                    {
+                      "text": "Your assistant wants to order {{action.custom.terms}}. Only continue if you asked for this.",
+                      "type": "text"
+                    }
+                  ],
+                  "type": "paragraph"
+                }
+              ]
+            },
+            "id": "text-approve-order",
+            "type": "RICH_TEXT"
+          }
+        ],
+        "buttons": [
+          {
+            "key": "continue",
+            "label": {
+              "en": "Continue"
+            },
+            "style": "primary",
+            "submits": false
+          },
+          {
+            "key": "cancel",
+            "label": {
+              "en": "Cancel"
+            },
+            "style": "secondary",
+            "submits": false
+          }
+        ],
+        "title": {
+          "en": "Approve this order?"
+        }
+      },
+      "nodeId": "screen-approve-order",
+      "nodeType": "CUSTOM_SCREEN",
+      "parentNodeIds": [
+        "rule-has-gyg-app"
+      ]
+    },
+    {
+      "childNodeId": "complete-approved",
+      "methodConfigurations": {
+        "AUTHENTICATOR_APP": {
+          "isEnabled": true
+        },
+        "EMAIL_OTP": {
+          "isEnabled": true
+        },
+        "PUSH": {
+          "isEnabled": true
+        },
+        "SMS": {
+          "isEnabled": true
+        }
+      },
+      "name": "Approve this order",
+      "nodeId": "verify-approve-order",
+      "nodeType": "VERIFICATION",
+      "parentNodeIds": [
+        "rule-has-gyg-app",
+        "screen-approve-order"
+      ],
+      "startingMethodConfiguration": {
+        "methodPriority": [],
+        "rememberMethodLastUsedOnDevice": false
+      }
+    },
+    {
+      "nodeId": "complete-approved",
+      "nodeType": "COMPLETE",
+      "parentNodeIds": [
+        "verify-approve-order"
+      ]
+    },
+    {
+      "nodeId": "block-order-cancelled",
+      "nodeType": "BLOCK",
+      "parentNodeIds": [
+        "screen-approve-order"
+      ]
+    },
+    {
+      "elseChildNodeId": "rule-has-gyg-app",
+      "name": "Chose a passkey",
+      "nodeId": "rule-wants-passkey",
+      "nodeType": "RULE",
+      "parentNodeIds": [
+        "rule-low-risk-order"
+      ],
+      "ruleChildNodeIds": [
+        [
+          "69e6172e-6a7d-480f-be2e-95af55069e93",
+          "verify-passkey"
+        ]
+      ]
+    },
+    {
+      "childNodeId": "complete-passkey",
+      "methodConfigurations": {
+        "PASSKEY": {
+          "isEnabled": true
+        }
+      },
+      "name": "Use your passkey",
+      "nodeId": "verify-passkey",
+      "nodeType": "VERIFICATION",
+      "parentNodeIds": [
+        "rule-wants-passkey"
+      ]
+    },
+    {
+      "nodeId": "complete-passkey",
+      "nodeType": "COMPLETE",
+      "parentNodeIds": [
+        "verify-passkey"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "ruleId": "0cc19497-1890-4d27-9ec9-fe3306266f70",
+      "name": "Low-risk order",
+      "conditions": {
+        "and": [
+          {
+            ">": [
+              {
+                "var": "custom.orderTotal"
+              },
+              0
+            ]
+          },
+          {
+            "<": [
+              {
+                "var": "custom.orderTotal"
+              },
+              20
+            ]
+          },
+          {
+            "<": [
+              {
+                "var": "custom.itemsThisHour"
+              },
+              4
+            ]
+          },
+          {
+            "<": [
+              {
+                "var": "custom.hoursSinceVerified"
+              },
+              48
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "user.custom.agentAsksFirst"
+              },
+              "only_for_large_or_unusual_orders"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ruleId": "4ebf8c37-f7b6-48ed-a147-e68f3ccfaea6",
+      "name": "Has the GYG app",
+      "conditions": {
+        "in": [
+          "PUSH",
+          {
+            "var": "userAuthenticator.methods"
+          }
+        ]
+      }
+    },
+    {
+      "ruleId": "69e6172e-6a7d-480f-be2e-95af55069e93",
+      "name": "Chose a passkey",
+      "conditions": {
+        "==": [
+          {
+            "var": "custom.approveWith"
+          },
+          "passkey"
+        ]
+      }
+    }
+  ]
+}

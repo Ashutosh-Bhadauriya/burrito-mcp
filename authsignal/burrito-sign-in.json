@@ -1,0 +1,322 @@
+{
+  "actionNodes": [
+    {
+      "deviceMethodConfigurations": {
+        "IN_APP": {
+          "isEnabled": false
+        },
+        "PASSKEY": {
+          "isEnabled": false
+        }
+      },
+      "identifierConfigurations": {
+        "EMAIL": {
+          "childNodeId": "verify-59fou9yf",
+          "isEnabled": true
+        },
+        "PHONE_NUMBER": {
+          "childNodeId": "verify-phone",
+          "isEnabled": true
+        },
+        "USERNAME": {
+          "isEnabled": false
+        }
+      },
+      "nodeId": "sign-in-d4trs2z4",
+      "nodeType": "SIGN_IN",
+      "parentNodeIds": []
+    },
+    {
+      "childNodeId": "custom-screen-as1myhhe",
+      "methodConfigurations": {
+        "AUTHENTICATOR_APP": {
+          "isEnabled": true
+        },
+        "EMAIL_OTP": {
+          "isEnabled": true
+        }
+      },
+      "name": "Verify it's you",
+      "nodeId": "verify-59fou9yf",
+      "nodeType": "VERIFICATION",
+      "parentNodeIds": [
+        "sign-in-d4trs2z4"
+      ]
+    },
+    {
+      "buttonChildNodeIds": [
+        [
+          "continue-v277so9l",
+          "rule-has-passkey"
+        ],
+        [
+          "button-r18atnho",
+          "block-jauvvf3y"
+        ]
+      ],
+      "content": {
+        "blocks": [
+          {
+            "content": {
+              "en": [
+                {
+                  "children": [
+                    {
+                      "text": "Signed in as {{ user.email }}",
+                      "type": "text"
+                    }
+                  ],
+                  "type": "paragraph"
+                },
+                {
+                  "children": [
+                    {
+                      "text": "It will be able to see the menu and your past orders, and place orders for you.",
+                      "type": "text"
+                    }
+                  ],
+                  "type": "paragraph"
+                }
+              ]
+            },
+            "id": "rich-text-bj7oh3b2",
+            "type": "RICH_TEXT"
+          },
+          {
+            "customDataPointId": "AGENT_ASKS_FIRST_ID",
+            "id": "radio-group-dkqx0iee",
+            "label": {
+              "en": "When should it ask you first?"
+            },
+            "options": [
+              {
+                "label": {
+                  "en": "Only for large or unusual orders"
+                },
+                "value": "only_for_large_or_unusual_orders"
+              },
+              {
+                "label": {
+                  "en": "Before every order"
+                },
+                "value": "before_every_order"
+              }
+            ],
+            "type": "RADIO_GROUP",
+            "validation": {
+              "errorMessage": {
+                "en": "Choose when it should ask you."
+              },
+              "required": true
+            }
+          },
+          {
+            "content": {
+              "en": [
+                {
+                  "children": [
+                    {
+                      "text": "You'll go back to APP_DOMAIN. Only allow this if you just tried to connect it.",
+                      "type": "text"
+                    }
+                  ],
+                  "type": "paragraph"
+                }
+              ]
+            },
+            "id": "rich-text-me9k18lt",
+            "type": "RICH_TEXT"
+          }
+        ],
+        "buttons": [
+          {
+            "key": "continue-v277so9l",
+            "label": {
+              "en": "Allow"
+            },
+            "style": "primary",
+            "submits": true
+          },
+          {
+            "key": "button-r18atnho",
+            "label": {
+              "en": "Deny"
+            },
+            "style": "secondary",
+            "submits": false
+          }
+        ],
+        "title": {
+          "en": "Let APP_NAME order food for you?"
+        }
+      },
+      "nodeId": "custom-screen-as1myhhe",
+      "nodeType": "CUSTOM_SCREEN",
+      "parentNodeIds": [
+        "verify-59fou9yf",
+        "verify-phone"
+      ]
+    },
+    {
+      "nodeId": "complete-eostaibs",
+      "nodeType": "COMPLETE",
+      "parentNodeIds": [
+        "rule-has-passkey"
+      ]
+    },
+    {
+      "nodeId": "block-jauvvf3y",
+      "nodeType": "BLOCK",
+      "parentNodeIds": [
+        "custom-screen-as1myhhe"
+      ]
+    },
+    {
+      "elseChildNodeId": "enroll-phone-first",
+      "name": "Has a passkey and a phone",
+      "nodeId": "rule-has-passkey",
+      "nodeType": "RULE",
+      "parentNodeIds": [
+        "custom-screen-as1myhhe"
+      ],
+      "ruleChildNodeIds": [
+        [
+          "f7b132e2-bd30-4e61-88ad-c5e50c4c293f",
+          "complete-eostaibs"
+        ],
+        [
+          "21f2edcd-c959-4181-bc50-4a793e8e1022",
+          "enroll-passkey"
+        ],
+        [
+          "b162b512-49d7-4223-8de0-8d16ba7f6860",
+          "enroll-phone"
+        ]
+      ]
+    },
+    {
+      "childNodeId": "complete-passkey",
+      "isOptional": true,
+      "methodConfigurations": {
+        "PASSKEY": {
+          "isEnabled": true
+        }
+      },
+      "name": "Set up a passkey",
+      "nodeId": "enroll-passkey",
+      "nodeType": "ENROLLMENT",
+      "parentNodeIds": [
+        "rule-has-passkey",
+        "enroll-phone-first"
+      ]
+    },
+    {
+      "nodeId": "complete-passkey",
+      "nodeType": "COMPLETE",
+      "parentNodeIds": [
+        "enroll-passkey"
+      ]
+    },
+    {
+      "childNodeId": "custom-screen-as1myhhe",
+      "methodConfigurations": {
+        "SMS": {
+          "isEnabled": true
+        }
+      },
+      "name": "Verify your phone",
+      "nodeId": "verify-phone",
+      "nodeType": "VERIFICATION",
+      "parentNodeIds": [
+        "sign-in-d4trs2z4"
+      ]
+    },
+    {
+      "childNodeId": "complete-phone",
+      "isOptional": true,
+      "methodConfigurations": {
+        "SMS": {
+          "isEnabled": true
+        }
+      },
+      "name": "Add your phone",
+      "nodeId": "enroll-phone",
+      "nodeType": "ENROLLMENT",
+      "parentNodeIds": [
+        "rule-has-passkey"
+      ]
+    },
+    {
+      "nodeId": "complete-phone",
+      "nodeType": "COMPLETE",
+      "parentNodeIds": [
+        "enroll-phone"
+      ]
+    },
+    {
+      "childNodeId": "enroll-passkey",
+      "isOptional": true,
+      "methodConfigurations": {
+        "SMS": {
+          "isEnabled": true
+        }
+      },
+      "name": "Add your phone",
+      "nodeId": "enroll-phone-first",
+      "nodeType": "ENROLLMENT",
+      "parentNodeIds": [
+        "rule-has-passkey"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "ruleId": "21f2edcd-c959-4181-bc50-4a793e8e1022",
+      "name": "Has a phone",
+      "conditions": {
+        "in": [
+          "SMS",
+          {
+            "var": "userAuthenticator.methods"
+          }
+        ]
+      }
+    },
+    {
+      "ruleId": "b162b512-49d7-4223-8de0-8d16ba7f6860",
+      "name": "Has a passkey",
+      "conditions": {
+        "in": [
+          "PASSKEY",
+          {
+            "var": "userAuthenticator.methods"
+          }
+        ]
+      }
+    },
+    {
+      "ruleId": "f7b132e2-bd30-4e61-88ad-c5e50c4c293f",
+      "name": "Has a passkey and a phone",
+      "conditions": {
+        "and": [
+          {
+            "in": [
+              "PASSKEY",
+              {
+                "var": "userAuthenticator.methods"
+              }
+            ]
+          },
+          {
+            "in": [
+              "SMS",
+              {
+                "var": "userAuthenticator.methods"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

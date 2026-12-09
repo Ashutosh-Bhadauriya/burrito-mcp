@@ -1,0 +1,62 @@
+{
+  "actionNodes": [
+    {
+      "elseChildNodeId": "complete-2",
+      "name": "Bot",
+      "nodeId": "rule-bot",
+      "nodeType": "RULE",
+      "parentNodeIds": [],
+      "ruleChildNodeIds": [
+        [
+          "5e08ef83-da3b-40a7-bbd8-6f26682e961f",
+          "verify-bot"
+        ]
+      ]
+    },
+    {
+      "childNodeId": "complete-1",
+      "methodConfigurations": {
+        "AUTHENTICATOR_APP": {
+          "isEnabled": true
+        },
+        "EMAIL_OTP": {
+          "isEnabled": true
+        }
+      },
+      "name": "",
+      "nodeId": "verify-bot",
+      "nodeType": "VERIFICATION",
+      "parentNodeIds": [
+        "rule-bot"
+      ]
+    },
+    {
+      "nodeId": "complete-1",
+      "nodeType": "COMPLETE",
+      "parentNodeIds": [
+        "verify-bot"
+      ]
+    },
+    {
+      "nodeId": "complete-2",
+      "nodeType": "COMPLETE",
+      "parentNodeIds": [
+        "rule-bot"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "ruleId": "5e08ef83-da3b-40a7-bbd8-6f26682e961f",
+      "name": "Bot",
+      "conditions": {
+        "==": [
+          {
+            "var": "device.isBot"
+          },
+          true
+        ]
+      }
+    }
+  ]
+}

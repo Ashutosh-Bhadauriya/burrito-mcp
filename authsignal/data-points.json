@@ -1,0 +1,38 @@
+[
+  {
+    "name": "agentAsksFirst",
+    "dataType": "text",
+    "modelType": "user",
+    "description": "When the agent has to ask the user first"
+  },
+  {
+    "name": "orderTotal",
+    "dataType": "number",
+    "modelType": "action",
+    "description": "Order total in dollars"
+  },
+  {
+    "name": "itemsThisHour",
+    "dataType": "number",
+    "modelType": "action",
+    "description": "Items ordered in the last hour, including this order"
+  },
+  {
+    "name": "hoursSinceVerified",
+    "dataType": "number",
+    "modelType": "action",
+    "description": "Hours since the user last verified"
+  },
+  {
+    "name": "approveWith",
+    "dataType": "text",
+    "modelType": "action",
+    "description": "How the user chose to approve"
+  },
+  {
+    "name": "terms",
+    "dataType": "text",
+    "modelType": "action",
+    "description": "What the user is approving"
+  }
+]

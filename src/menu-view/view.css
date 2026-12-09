@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  background: transparent;
+}
+
+body {
+  color: var(--color-text-primary, light-dark(#141413, #faf9f5));
+  font-family: system-ui, sans-serif;
+  font-size: var(--font-text-sm-size, 14px);
+  line-height: 1.4;
+}
+
+#menu {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  list-style: none;
+  padding: 4px 4px 12px;
+  scroll-padding-inline: 4px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.card {
+  display: flex;
+  flex: 0 0 196px;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--color-background-primary, light-dark(#fff, #30302e));
+  border: 1px solid var(--color-border-tertiary, light-dark(#1f1e1d26, #dedcd126));
+  border-radius: var(--border-radius-xl, 12px);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+}
+
+h2,
+.price,
+button {
+  font-family: "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.details p {
+  color: var(--color-text-tertiary, light-dark(#73726c, #9c9a92));
+  font-size: var(--font-text-xs-size, 12px);
+}
+
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+button {
+  min-height: 36px;
+  padding: 0 14px;
+  color: #141413;
+  background: #ffd200;
+  border: 0;
+  border-radius: var(--border-radius-md, 8px);
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ring-info, light-dark(#3266ad, #80aadd));
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  button {
+    min-height: 44px;
+  }
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#order {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 4px 4px;
+  padding: 16px;
+  background: var(--color-background-secondary, light-dark(#f5f4ed, #262624));
+  border-radius: var(--border-radius-xl, 12px);
+}
+
+#order:empty,
+#menu[hidden] {
+  display: none;
+}
+
+#order.urgent {
+  color: #fff;
+  background: #7a0f6e;
+}
+
+.urgent h2 {
+  color: #ffd200;
+}
+
+#order h2 {
+  font-size: 20px;
+}
+
+iframe {
+  width: 100%;
+  height: 368px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: var(--border-radius-md, 8px);
+  background: #7a0f6e;
+  color-scheme: light;
+}
+
+.code {
+  width: 220px;
+  margin-top: 10px;
+  padding: 10px 0 10px 0.4em;
+  color: inherit;
+  background: #5e0b55;
+  border: 2px solid #c58abf;
+  border-radius: var(--border-radius-md, 8px);
+  font: 600 26px/1.2 ui-monospace, monospace;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+.code:focus {
+  border-color: #ffd200;
+  outline: none;
+}
+
+.problem {
+  min-height: 1.4em;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.buttons button {
+  flex: 1 1 200px;
+  min-height: 44px;
+}
+
+.code::placeholder {
+  color: #ffffff4d;
+}
+
+.buttons button + button,
+.code ~ .buttons button {
+  color: inherit;
+  background: #ffffff2e;
+}
+
+.loading {
+  height: 278px;
+  background: var(--color-background-secondary, light-dark(#f5f4ed, #262624));
+}
+
+/* Phone apps can cut off tall pages and keep swipes for themselves. So on those the whole menu fits in 480px, and an
+   order takes its place. */
+@media (max-width: 480px) {
+  #menu {
+    flex-direction: column;
+    gap: 6px;
+    overflow: visible;
+    padding-bottom: 4px;
+  }
+
+  body:has(#order:not(:empty)) #menu {
+    display: none;
+  }
+
+  .card {
+    flex: none;
+    flex-direction: row;
+    height: 68px;
+  }
+
+  .details p {
+    display: none;
+  }
+
+  .card img {
+    width: 68px;
+    aspect-ratio: auto;
+  }
+
+  .details {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 10px;
+  }
+
+  .details h2 {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card h2,
+  .price,
+  button {
+    font-size: 15px;
+  }
+
+  .buy {
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .buy button {
+    padding: 0 10px;
+  }
+
+  .buttons button {
+    flex-basis: 120px;
+    padding: 6px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
